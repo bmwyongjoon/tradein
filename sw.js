@@ -1,4 +1,4 @@
-const CACHE = 'tradein-v6';
+const CACHE = 'tradein-v7';
 const ASSETS = [
   './',
   './index.html',
