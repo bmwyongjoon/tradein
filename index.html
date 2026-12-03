@@ -588,12 +588,12 @@ const Q = {
       { value: 'no', label: 'NO — 7년 초과 (2018년 이전 등록)' }
     ]
   },
-  mini_bmw_60: {
-    text: '구차 보유 기간이 60일 이상인가요?',
-    hint: 'BPS 반납 예정일 기준',
+  mini_bmw_180: {
+    text: '구차 보유 기간이 180일 이상인가요?',
+    hint: 'BPS 반납 예정일 기준 / MINI 구차는 최소 180일',
     options: [
-      { value: 'yes', label: 'YES — 60일 이상' },
-      { value: 'no', label: 'NO — 60일 미만' }
+      { value: 'yes', label: 'YES — 180일 이상' },
+      { value: 'no', label: 'NO — 180일 미만' }
     ]
   },
   mini_bmw_used_180: {
@@ -763,6 +763,10 @@ function buildBmwFlow() {
             if (!a.bmw_new_model) return f;
             f.push(a.bmw_new_model === 'xmodel' ? '__ride5__' : '__ride__'); return f;
           } else {
+            // MINI 구차는 최소 보유기간 180일
+            f.push('mini_bmw_180');
+            if (!a.mini_bmw_180) return f;
+            if (a.mini_bmw_180 === 'no') { f.push('__impossible__'); return f; }
             f.push('mini_ride_model');
             if (!a.mini_ride_model) return f;
             f.push(miniRideResult(a.mini_ride_model)); return f;
@@ -799,17 +803,17 @@ function buildBmwFlow() {
     if (a.mini_bmw_purchase_type === 'new') {
       if (a.mini_bmw_reg7 === 'yes') {
         // 신차 + 7년이내 → Trade-in / 60일 확인
-        f.push('mini_bmw_60');
-        if (!a.mini_bmw_60) return f;
-        if (a.mini_bmw_60 === 'no') { f.push('__impossible__'); return f; }
+        f.push('mini_bmw_180');
+        if (!a.mini_bmw_180) return f;
+        if (a.mini_bmw_180 === 'no') { f.push('__impossible__'); return f; }
         f.push('mini_bmw_model');
         if (!a.mini_bmw_model) return f;
         f.push(tierResult(a.mini_bmw_model)); return f;
       } else {
         // 신차 + 7년초과 → Ride Again / 60일 확인
-        f.push('mini_bmw_60');
-        if (!a.mini_bmw_60) return f;
-        if (a.mini_bmw_60 === 'no') { f.push('__impossible__'); return f; }
+        f.push('mini_bmw_180');
+        if (!a.mini_bmw_180) return f;
+        if (a.mini_bmw_180 === 'no') { f.push('__impossible__'); return f; }
         // 2-6: MINI 구차 Ride Again — X6/X7/XM 3%, 7시리즈 2%, 그 외 1%
         f.push('mini_ride_model');
         if (!a.mini_ride_model) return f;
