@@ -430,8 +430,8 @@ const Q = {
     text: '구차의 브랜드는 무엇인가요?',
     hint: '',
     options: [
-      { value: 'bmw', label: 'BMW', sub: '→ Trade-in 3% 또는 Ride Again 3%' },
-      { value: 'mini', label: 'MINI', sub: '→ Trade-in/Ride Again 1~2%' },
+      { value: 'bmw', label: 'BMW', sub: '→ Trade-in / Ride Again 3~5%' },
+      { value: 'mini', label: 'MINI', sub: '→ Trade-in / Ride Again 1~3%' },
       { value: 'strategic', label: '전략차종', sub: 'MB(S-Class·CLS·EQS·G-Wagen·GLS), Audi(A8·Q8), Genesis(G90·EQ900)' },
       { value: 'premium', label: '프리미엄 브랜드', sub: 'MB, Audi, Porsche, Genesis' },
       { value: 'ev', label: '전기차 브랜드', sub: 'Tesla 전 차종' },
@@ -473,13 +473,23 @@ const Q = {
       { value: 'no', label: 'NO — 180일 미만' }
     ]
   },
-  // 전략차종
-  strategic_7series: {
-    text: '구매하실 BMW 신차가 7시리즈인가요?',
-    hint: '전략차종 구매 시 7시리즈 여부에 따라 지원금이 달라집니다.',
+  bmw_new_model: {
+    text: '구매하실 BMW 신차 모델은 무엇인가요?',
+    hint: 'X6 / X7 / XM 5%, 7시리즈 및 그 외 모델 3%',
     options: [
-      { value: 'yes', label: 'YES — 7시리즈 구매' },
-      { value: 'no', label: 'NO — 그 외 모델' }
+      { value: 'xmodel', label: 'X6 / X7 / XM' },
+      { value: 'series7', label: '7시리즈' },
+      { value: 'other', label: '그 외 모델' }
+    ]
+  },
+  // 전략차종
+  strategic_model: {
+    text: '구매하실 BMW 신차 모델은 무엇인가요?',
+    hint: 'X6 / X7 / XM 3%, 7시리즈 3%, 그 외 모델 1%',
+    options: [
+      { value: 'xmodel', label: 'X6 / X7 / XM' },
+      { value: 'series7', label: '7시리즈' },
+      { value: 'other', label: '그 외 모델' }
     ]
   },
   strategic_condition: {
@@ -516,12 +526,13 @@ const Q = {
     ]
   },
   // 프리미엄
-  premium_7series: {
-    text: '구매하실 BMW 신차가 7시리즈인가요?',
-    hint: '프리미엄 브랜드 구차의 경우 7시리즈 여부에 따라 지원금이 달라집니다.',
+  premium_model: {
+    text: '구매하실 BMW 신차 모델은 무엇인가요?',
+    hint: 'X6 / X7 / XM 3%, 7시리즈 2%, 그 외 모델 1%',
     options: [
-      { value: 'yes', label: 'YES — 7시리즈 구매' },
-      { value: 'no', label: 'NO — 그 외 모델' }
+      { value: 'xmodel', label: 'X6 / X7 / XM' },
+      { value: 'series7', label: '7시리즈' },
+      { value: 'other', label: '그 외 모델' }
     ]
   },
   premium_7s_condition: {
@@ -593,12 +604,13 @@ const Q = {
       { value: 'no', label: 'NO — 180일 미만' }
     ]
   },
-  mini_bmw_7series: {
-    text: '구매하실 BMW 신차가 7시리즈인가요?',
-    hint: '7시리즈 구매 시 지원금 2%, 그 외 모델은 1%',
+  mini_bmw_model: {
+    text: '구매하실 BMW 신차 모델은 무엇인가요?',
+    hint: 'X6 / X7 / XM 3%, 7시리즈 2%, 그 외 모델 1%',
     options: [
-      { value: 'yes', label: 'YES — 7시리즈 구매' },
-      { value: 'no', label: 'NO — 그 외 모델' }
+      { value: 'xmodel', label: 'X6 / X7 / XM' },
+      { value: 'series7', label: '7시리즈' },
+      { value: 'other', label: '그 외 모델' }
     ]
   },
   // 전기차
@@ -673,16 +685,25 @@ const Q = {
     ]
   },
   mini_ride_model: {
-    text: '구매하실 MINI 신차 모델은 무엇인가요?',
-    hint: '',
+    text: '구매하실 BMW 신차 모델은 무엇인가요?',
+    hint: 'X6 / X7 / XM 3%, 7시리즈 2%, 그 외 모델 1%',
     options: [
-      { value: 'bmw7', label: '7시리즈 구매 (BMW 7시리즈로 구매하는 경우)' },
+      { value: 'xmodel', label: 'X6 / X7 / XM' },
+      { value: 'series7', label: '7시리즈' },
       { value: 'other', label: '그 외 모델' }
     ]
   }
 };
 
-const RESULT_CODES = ['__r3__','__r2__','__r1__','__ride__','__ride2__','__ride1__','__confirm__','__impossible__','__quote__'];
+const RESULT_CODES = ['__r5__','__ride5__','__r3__','__r2__','__r1__','__ride__','__ride2__','__ride1__','__confirm__','__impossible__','__quote__'];
+
+// 신차 모델별 결과 (X6/X7/XM 3%, 7시리즈 2%, 그 외 1%)
+function tierResult(model) {
+  return model === 'xmodel' ? '__r3__' : model === 'series7' ? '__r2__' : '__r1__';
+}
+function miniRideResult(model) {
+  return model === 'xmodel' ? '__ride__' : model === 'series7' ? '__ride2__' : '__ride1__';
+}
 
 // ===== BMW FLOW =====
 function buildBmwFlow() {
@@ -722,8 +743,10 @@ function buildBmwFlow() {
         f.push('bmw_60');
         if (!a.bmw_60) return f;
         if (a.bmw_60 === 'yes') {
-          // 2-1: BMW 구차는 신차 모델 무관 3% 고정
-          f.push('__r3__'); return f;
+          // 2-1: BMW 구차 Trade-in — X6/X7/XM 5%, 그 외 3%
+          f.push('bmw_new_model');
+          if (!a.bmw_new_model) return f;
+          f.push(a.bmw_new_model === 'xmodel' ? '__r5__' : '__r3__'); return f;
         }
         f.push('__impossible__'); return f;
       } else {
@@ -735,13 +758,14 @@ function buildBmwFlow() {
           f.push('ride_car_brand');
           if (!a.ride_car_brand) return f;
           if (a.ride_car_brand === 'bmw') {
-            // 2-3: BMW 구차는 신차 모델 무관 3% 고정
-            f.push('__ride__'); return f;
+            // 2-5: Ride Again BMW 구차 — X6/X7/XM 5%, 그 외 3%
+            f.push('bmw_new_model');
+            if (!a.bmw_new_model) return f;
+            f.push(a.bmw_new_model === 'xmodel' ? '__ride5__' : '__ride__'); return f;
           } else {
             f.push('mini_ride_model');
             if (!a.mini_ride_model) return f;
-            if (a.mini_ride_model === 'bmw7') { f.push('__ride2__'); return f; }
-            f.push('__ride1__'); return f;
+            f.push(miniRideResult(a.mini_ride_model)); return f;
           }
         }
         f.push('__impossible__'); return f;
@@ -753,8 +777,10 @@ function buildBmwFlow() {
       f.push('bmw_used_180');
       if (!a.bmw_used_180) return f;
       if (a.bmw_used_180 === 'yes') {
-        // 2-1: BMW 구차는 신차 모델 무관 3% 고정
-        f.push('__r3__'); return f;
+        // 2-1: BMW 구차 Trade-in — X6/X7/XM 5%, 그 외 3%
+        f.push('bmw_new_model');
+        if (!a.bmw_new_model) return f;
+        f.push(a.bmw_new_model === 'xmodel' ? '__r5__' : '__r3__'); return f;
       }
       f.push('__impossible__'); return f;
     }
@@ -776,20 +802,18 @@ function buildBmwFlow() {
         f.push('mini_bmw_60');
         if (!a.mini_bmw_60) return f;
         if (a.mini_bmw_60 === 'no') { f.push('__impossible__'); return f; }
-        f.push('mini_bmw_7series');
-        if (!a.mini_bmw_7series) return f;
-        if (a.mini_bmw_7series === 'yes') { f.push('__r2__'); return f; }
-        f.push('__r1__'); return f;
+        f.push('mini_bmw_model');
+        if (!a.mini_bmw_model) return f;
+        f.push(tierResult(a.mini_bmw_model)); return f;
       } else {
         // 신차 + 7년초과 → Ride Again / 60일 확인
         f.push('mini_bmw_60');
         if (!a.mini_bmw_60) return f;
         if (a.mini_bmw_60 === 'no') { f.push('__impossible__'); return f; }
-        // 2-2: MINI 구차 Ride Again 신차 모델 선택
+        // 2-6: MINI 구차 Ride Again — X6/X7/XM 3%, 7시리즈 2%, 그 외 1%
         f.push('mini_ride_model');
         if (!a.mini_ride_model) return f;
-        if (a.mini_ride_model === 'bmw7') { f.push('__ride2__'); return f; }
-        f.push('__ride1__'); return f;
+        f.push(miniRideResult(a.mini_ride_model)); return f;
       }
     } else {
       // 중고/렌터카이전 → 7년초과면 불가
@@ -798,18 +822,18 @@ function buildBmwFlow() {
       f.push('mini_bmw_used_180');
       if (!a.mini_bmw_used_180) return f;
       if (a.mini_bmw_used_180 === 'no') { f.push('__impossible__'); return f; }
-      f.push('mini_bmw_7series');
-      if (!a.mini_bmw_7series) return f;
-      if (a.mini_bmw_7series === 'yes') { f.push('__r2__'); return f; }
-      f.push('__r1__'); return f;
+      f.push('mini_bmw_model');
+      if (!a.mini_bmw_model) return f;
+      f.push(tierResult(a.mini_bmw_model)); return f;
     }
   }
 
   // 전략차종
   if (a.car_brand === 'strategic') {
-    f.push('strategic_7series');
-    if (!a.strategic_7series) return f;
-    if (a.strategic_7series === 'yes') {
+    // 2-2: X6/X7/XM 3%, 7시리즈 3%, 그 외 1% (10년 조건은 7시리즈 구매 시에만)
+    f.push('strategic_model');
+    if (!a.strategic_model) return f;
+    if (a.strategic_model === 'series7') {
       f.push('strategic_condition');
       if (!a.strategic_condition) return f;
       if (a.strategic_condition === 'none') { f.push('__impossible__'); return f; }
@@ -823,16 +847,17 @@ function buildBmwFlow() {
       if (a.strategic_reg7 === 'no') { f.push('__impossible__'); return f; }
       f.push('strategic_other_180');
       if (!a.strategic_other_180) return f;
-      if (a.strategic_other_180 === 'yes') { f.push('__r1__'); return f; }
+      if (a.strategic_other_180 === 'yes') { f.push(a.strategic_model === 'xmodel' ? '__r3__' : '__r1__'); return f; }
       f.push('__impossible__'); return f;
     }
   }
 
   // 프리미엄 브랜드
   if (a.car_brand === 'premium') {
-    f.push('premium_7series');
-    if (!a.premium_7series) return f;
-    if (a.premium_7series === 'yes') {
+    // 2-3: X6/X7/XM 3%, 7시리즈 2%, 그 외 1% (10년 조건은 7시리즈 구매 시에만)
+    f.push('premium_model');
+    if (!a.premium_model) return f;
+    if (a.premium_model === 'series7') {
       f.push('premium_7s_condition');
       if (!a.premium_7s_condition) return f;
       if (a.premium_7s_condition === 'none') { f.push('__impossible__'); return f; }
@@ -846,7 +871,7 @@ function buildBmwFlow() {
       if (a.premium_reg7 === 'no') { f.push('__impossible__'); return f; }
       f.push('premium_other_180');
       if (!a.premium_other_180) return f;
-      if (a.premium_other_180 === 'yes') { f.push('__r1__'); return f; }
+      if (a.premium_other_180 === 'yes') { f.push(a.premium_model === 'xmodel' ? '__r3__' : '__r1__'); return f; }
       f.push('__impossible__'); return f;
     }
   }
@@ -902,6 +927,8 @@ function getFlow() { return currentBrand === 'bmw' ? buildBmwFlow() : buildMiniF
 function calcResult() {
   const flow = getFlow();
   const last = flow[flow.length - 1];
+  if (last === '__r5__') return { type: 'possible', promo: 'Trade-in', percent: 5 };
+  if (last === '__ride5__') return { type: 'possible', promo: 'Ride Again', percent: 5 };
   if (last === '__r3__') return { type: 'possible', promo: 'Trade-in', percent: 3 };
   if (last === '__ride__') return { type: 'possible', promo: 'Ride Again', percent: 3 };
   if (last === '__ride2__') return { type: 'possible', promo: 'Ride Again', percent: 2 };
